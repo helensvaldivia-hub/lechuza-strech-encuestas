@@ -1,0 +1,41 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Resultados | EncuestaViva{% endblock %}
+
+{% block content %}
+<div class="results-layout">
+    <section class="results-panel">
+        <a class="back-link" href="{% url 'polls:index' %}">← Volver a encuestas</a>
+        <p class="eyebrow">RESULTADOS EN TIEMPO REAL</p>
+        <h1>{{ question.question_text }}</h1>
+        <p class="lead">Así se distribuyen las respuestas registradas hasta este momento.</p>
+
+        <div class="result-summary">
+            <strong>{{ total_votes }}</strong>
+            <span>votos registrados</span>
+        </div>
+
+        <div class="results-list">
+            {% for choice in choices_with_percentages %}
+                <div class="result-item">
+                    <div class="result-label"><span>{{ choice.choice_text }}</span><strong>{{ choice.percentage }}%</strong></div>
+                    <div class="progress-track" role="progressbar" aria-valuenow="{{ choice.percentage }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ choice.choice_text }}: {{ choice.percentage }} por ciento">
+                        <div class="progress-value" style="width: {{ choice.percentage }}%"></div>
+                    </div>
+                    <small>{{ choice.votes }} {% if choice.votes == 1 %}voto{% else %}votos{% endif %}</small>
+                </div>
+            {% empty %}
+                <p class="muted">Aún no hay alternativas para mostrar.</p>
+            {% endfor %}
+        </div>
+
+        {% if not has_votes %}<p class="empty-note">Todavía no hay votos. ¡Sé la primera persona en participar!</p>{% endif %}
+        <a class="button" href="{% url 'polls:detail' question.id %}">Votar nuevamente <span aria-hidden="true">→</span></a>
+    </section>
+    <aside class="info-panel results-aside">
+        <span class="info-number">02</span>
+        <h2>Datos claros para decidir mejor.</h2>
+        <p>Las barras muestran el porcentaje calculado sobre el total de votos registrados.</p>
+    </aside>
+</div>
+{% endblock %}

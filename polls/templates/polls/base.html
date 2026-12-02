@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lechuza Strech: comunidad creativa de hilos, mostacillas, arte y cultura.">
+    <title>{% block title %}Lechuza Strech{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'polls/app.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="{% url 'polls:index' %}">
+                <span class="brand-mark">LS</span>
+                <span>Lechuza Strech</span>
+            </a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="{% url 'polls:index' %}">Explorar</a>
+                <a class="button button-small" href="{% url 'polls:create' %}">Crear encuesta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-content">
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-wrap">
+            <span>Lechuza Strech · Comunidad creativa</span>
+            <span>Ideas que se tejen, historias que inspiran.</span>
+        </div>
+    </footer>
+</body>
+</html>

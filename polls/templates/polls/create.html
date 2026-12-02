@@ -1,0 +1,64 @@
+{% extends "polls/base.html" %}
+
+{% block title %}Crear encuesta | EncuestaViva{% endblock %}
+
+{% block content %}
+<div class="create-layout">
+    <section class="form-panel">
+        <a class="back-link" href="{% url 'polls:index' %}">← Cancelar y volver</a>
+        <p class="eyebrow">NUEVA PREGUNTA · LECHUZA STRECH</p>
+        <h1>Comparte una idea<br><em>hecha a mano.</em></h1>
+        <p class="lead">Elige un tema, escribe una pregunta clara y agrega entre dos y seis alternativas para inspirar a la comunidad.</p>
+
+        <form method="post" class="create-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="form-field">
+                <label for="{{ form.question_text.id_for_label }}">{{ form.question_text.label }}</label>
+                {{ form.question_text }}
+                {% for error in form.question_text.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+            <div class="form-field">
+                <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+                {{ form.category }}
+                {% for error in form.category.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+            <div class="form-field">
+                <label for="{{ form.description.id_for_label }}">{{ form.description.label }} <span>(opcional)</span></label>
+                {{ form.description }}
+                {% for error in form.description.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="{{ form.pub_date.id_for_label }}">{{ form.pub_date.label }}</label>
+                    {{ form.pub_date }}
+                    {% for error in form.pub_date.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+                <label class="check-field" for="{{ form.is_active.id_for_label }}">{{ form.is_active }} <span>Publicar ahora</span></label>
+            </div>
+
+            <div class="choices-section">
+                <div class="section-heading compact"><div><p class="eyebrow">RESPUESTAS</p><h2>Alternativas</h2></div><span>2–6 opciones</span></div>
+                {{ formset.management_form }}
+                {% if formset.non_form_errors %}<div class="form-errors">{{ formset.non_form_errors }}</div>{% endif %}
+                <div class="choice-fields">
+                    {% for choice_form in formset %}
+                        <div class="form-field choice-field">
+                            <span class="choice-index">0{{ forloop.counter }}</span>
+                            {{ choice_form.choice_text }}
+                            {% for error in choice_form.choice_text.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button class="button" type="submit">Publicar encuesta <span aria-hidden="true">→</span></button>
+        </form>
+    </section>
+    <aside class="info-panel create-aside">
+        <span class="info-number">03</span>
+        <h2>Una idea puede convertirse en comunidad.</h2>
+        <p>Combina técnicas, colores e historias. Escribe de forma respetuosa y deja que cada persona encuentre su manera de crear.</p>
+    </aside>
+</div>
+{% endblock %}

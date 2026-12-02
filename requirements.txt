@@ -1,0 +1,7 @@
+Django>=6.1,<6.2
+Faker>=37,<38
+whitenoise>=6.9,<7
+gunicorn>=23,<24
+openai>=1.0,<2
+python-dotenv>=1.0,<2
+pydantic>=2.0,<3
